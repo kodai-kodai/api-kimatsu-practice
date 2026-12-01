@@ -1,7 +1,7 @@
-package repository;
+package com.example.apikimatsupractice.repository;
 
-import dto.Track;
-import mapper.TrackMapper;
+import com.example.apikimatsupractice.dto.Track;
+import com.example.apikimatsupractice.mapper.TrackMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

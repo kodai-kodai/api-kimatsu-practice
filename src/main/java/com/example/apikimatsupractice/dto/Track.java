@@ -1,4 +1,4 @@
-package dto;
+package com.example.apikimatsupractice.dto;
 
 import lombok.Data;
 

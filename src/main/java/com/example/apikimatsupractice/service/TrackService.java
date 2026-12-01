@@ -1,10 +1,10 @@
-package service;
+package com.example.apikimatsupractice.service;
 
-import dto.Track;
-import exception.TrackArgumentNotValidException;
-import exception.TrackNotFoundException;
+import com.example.apikimatsupractice.dto.Track;
+import com.example.apikimatsupractice.exception.TrackArgumentNotValidException;
+import com.example.apikimatsupractice.exception.TrackNotFoundException;
 import org.springframework.stereotype.Service;
-import repository.TrackRepository;
+import com.example.apikimatsupractice.repository.TrackRepository;
 
 import java.util.List;
 

@@ -1,6 +1,6 @@
-package mapper;
+package com.example.apikimatsupractice.mapper;
 
-import dto.Track;
+import com.example.apikimatsupractice.dto.Track;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -20,10 +20,10 @@ public interface TrackMapper {
     @Delete("DELETE FROM tracks WHERE id = #{id}")
     int delete(long id);
 
-//    @Update("UPDATE tracks SET title = #{title}, content = #{content} WHERE id = #{id}")
-//    int update(Track note);
-//
-//    @Update("UPDATE tracks SET listened_on = #{listenedOn}, comment = #{comment} WHERE id = #{id}")
-//    int updateForComment (Track note);
+    @Update("UPDATE tracks SET title = #{title}, content = #{content} WHERE id = #{id}")
+    int update(Track track);
+
+    @Update("UPDATE tracks SET listened_on = #{listenedOn}, comment = #{comment} WHERE id = #{id}")
+    int updateForComment (Track track);
 
 }
