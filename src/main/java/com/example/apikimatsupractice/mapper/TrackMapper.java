@@ -20,10 +20,7 @@ public interface TrackMapper {
     @Delete("DELETE FROM tracks WHERE id = #{id}")
     int delete(long id);
 
-    @Update("UPDATE tracks SET title = #{title}, content = #{content} WHERE id = #{id}")
+    @Update("UPDATE tracks SET title = #{title}, artist = #{artist}, listened_on = #{listenedOn}, comment = #{comment}, watch_flag = #{watchFlag} WHERE id = #{id} ")
     int update(Track track);
-
-    @Update("UPDATE tracks SET listened_on = #{listenedOn}, comment = #{comment} WHERE id = #{id}")
-    int updateForComment (Track track);
 
 }

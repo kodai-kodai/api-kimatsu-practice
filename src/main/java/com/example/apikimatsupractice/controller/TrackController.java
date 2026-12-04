@@ -38,4 +38,18 @@ public class TrackController {
         Track track = trackService.findById(id);
         return ResponseEntity.ok(track);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable long id){
+        trackService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+    
+    @PutMapping("/{id}")
+    public ResponseEntity<Track> update(@PathVariable long id,
+                                       @RequestBody Track track ){
+        trackService.update(track, id);
+        return ResponseEntity.ok(track);
+    }
+
 }

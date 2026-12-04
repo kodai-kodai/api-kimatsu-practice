@@ -1,6 +1,7 @@
 package com.example.apikimatsupractice.repository;
 
 import com.example.apikimatsupractice.dto.Track;
+import com.example.apikimatsupractice.exception.TrackNotFoundException;
 import com.example.apikimatsupractice.mapper.TrackMapper;
 import org.springframework.stereotype.Repository;
 
@@ -29,10 +30,12 @@ public class TrackRepository {
         return trackMapper.delete(id) > 0;
     }
 
-//    public Track update(Track track){
-//        if(trackMapper.update(track)== 0){
-//            throw new TrackNotFoundException(track.getId());
-//        }
-//        return track;
-//    }
+    public Track update(Track track){
+        if(trackMapper.update(track) == 0){
+            throw new TrackNotFoundException(track.getId());
+        }
+        return track;
+    }
+
+
 }

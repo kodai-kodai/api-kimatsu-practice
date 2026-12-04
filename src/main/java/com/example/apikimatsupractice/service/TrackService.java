@@ -47,4 +47,23 @@ public class TrackService {
         }
         return true;
     }
+    public Track update(Track track, long id){
+        
+        if (track.getTitle() == null || track.getTitle().isEmpty()){
+            throw new TrackArgumentNotValidException("Title is empty");
+        }
+        
+        if(track.getArtist() == null || track.getArtist().isEmpty()){
+            throw new TrackArgumentNotValidException("Artist is empty");
+        }
+
+        Track targetTrack = trackRepository.findById(id);
+        if (targetTrack == null){
+            throw new TrackNotFoundException(id);
+        }
+
+        track.setId(id);
+        track.setCreatedAt(targetTrack.getCreatedAt());
+        return trackRepository.update(track);
+    }
 }

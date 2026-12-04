@@ -13,5 +13,6 @@ public class Track {
     private LocalDateTime createdAt;
     private Date listenedOn;
     private String comment;
+    private boolean watchFlag;
 
 }
