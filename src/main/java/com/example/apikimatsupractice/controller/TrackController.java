@@ -39,13 +39,13 @@ public class TrackController {
         return ResponseEntity.ok(track);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id}/delete")
     public ResponseEntity<Void> delete(@PathVariable long id){
         trackService.delete(id);
         return ResponseEntity.noContent().build();
     }
     
-    @PutMapping("/{id}")
+    @PutMapping("/{id}/update")
     public ResponseEntity<Track> update(@PathVariable long id,
                                        @RequestBody Track track ){
         trackService.update(track, id);
