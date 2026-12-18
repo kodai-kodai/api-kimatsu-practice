@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('ログイン')}"></head>
+
+<body>
+
+<div th:replace="~{layout :: header}"></div>
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 420px;">
+
+        <h3 class="text-center mb-4">ログイン</h3>
+
+        <div class="alert alert-danger" th:if="${param.error}">
+            メールアドレスまたはパスワードが違います。
+        </div>
+
+        <div class="alert alert-success" th:if="${param.register}">
+            ユーザー登録に成功しました。
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="mb-3">
+                <label for="email" class="form-label">メールアドレス</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       class="form-control"
+                       placeholder="example@mail.com"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">パスワード</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="パスワードを入力"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                ログイン
+            </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+            <a th:href="@{/register}">新規登録はこちら</a>
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>

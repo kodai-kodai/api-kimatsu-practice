@@ -35,7 +35,16 @@ public class SecurityConfig {
                         .requestMatchers("/", "/index.html", "/app.js", "/favicon.ico", "/css/**", "/js/**", "/static/**").permitAll()
                         .anyRequest().authenticated()
                 )
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .formLogin(login -> login
+                        .loginProcessingUrl("/login") // ログイン認証処理のURLを指定 POST
+                        .usernameParameter("email")
+                        .loginPage("/login") // ログイン画面のURL GET
+                        .defaultSuccessUrl("/products") // ログイン成功時の画面遷移先
+                        .failureUrl("/login?error") // ログイン失敗時の画面遷移先
+                        .permitAll() // 認証なしで使える
+                );
+
         return http.build();
     }
 

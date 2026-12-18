@@ -4,11 +4,8 @@ import com.example.apikimatsupractice.auth.AuthenticationService;
 import com.example.apikimatsupractice.dto.LoginRequest;
 import com.example.apikimatsupractice.dto.LoginResponse;
 import com.example.apikimatsupractice.dto.RegisterRequest;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -18,6 +15,11 @@ public class AuthController {
 
     public AuthController(AuthenticationService authenticationService) {
         this.authenticationService = authenticationService;
+    }
+
+    @GetMapping("/login")
+    public String loginPage(){
+        return "login";
     }
 
     @PostMapping("/login")
